@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#203C35" />
+    <meta name="description" content="The Folded Atlas — 一本可以亲手翻开的纸艺立体故事书。陪橙色纸狐狸 Pip 穿过五座纸岛，在黄昏前把两次短闪的信号送到灯塔。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Folded Atlas" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>The Folded Atlas · 折叠地图集</title>
+  </head>
+  <body>
+    <div id="app" class="app" data-ready="false">
+      <div class="scene-shell" aria-hidden="true">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="desk-glow"></div>
+        <div class="paper-grain"></div>
+      </div>
+
+      <div class="ui-scrim" aria-hidden="true"></div>
+      <div id="fallback-illustration" class="fallback-illustration" hidden aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#lantern-gate" aria-label="The Folded Atlas · 折叠地图集首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M7.5 9.5c4.2-.9 8.2-.2 12.5 2.2v21c-4.3-2.4-8.3-3.1-12.5-2.2v-21Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M32.5 9.5c-4.2-.9-8.2-.2-12.5 2.2v21c4.3-2.4 8.3-3.1 12.5-2.2v-21Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M20 11.7v21M10 15.3c2.6.1 4.8.7 6.9 2M10 19.1c2.6.1 4.8.7 6.9 2M30 15.3c-2.6.1-4.8.7-6.9 2M30 19.1c-2.6.1-4.8.7-6.9 2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-title">The Folded Atlas</span>
+            <span class="brand-sub">折叠地图集 <i>·</i> A POP-UP STORY IN FIVE FOLDS</span>
+          </span>
+        </a>
+
+        <nav class="top-actions" aria-label="场景控制">
+          <button id="reset-view" class="ui-button" type="button" aria-label="重置视角" aria-keyshortcuts="R">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 10.5a8 8 0 1 1 2.7 5.2M4 10.5V4.8M4 10.5h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Reset view</span>
+          </button>
+          <button id="sound-toggle" class="ui-button icon-button" type="button" aria-label="开启声音" aria-pressed="false">
+            <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 9.2h4l4.3-3.6v12.8L8 14.8H4V9.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="m16.2 9.2 4 5.6m0-5.6-4 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 9.2h4l4.3-3.6v12.8L8 14.8H4V9.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M15.2 9.1a4.1 4.1 0 0 1 0 5.8M17.8 6.5a7.7 7.7 0 0 1 0 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="map-toggle" class="ui-button" type="button" aria-haspopup="dialog" aria-controls="map-overlay" aria-keyshortcuts="M">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m3.8 6.7 5.1-2.2 6.2 2.2 5.1-2.2v13l-5.1 2.2-6.2-2.2-5.1 2.2v-13Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+              <path d="M8.9 4.5v13M15.1 6.7v13" stroke="currentColor" stroke-width="1.45"/>
+            </svg>
+            <span>Map</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="story-ui" aria-label="故事内容">
+        <section class="chapter-masthead" aria-live="polite">
+          <div class="chapter-kicker">
+            <span class="rule"></span>
+            <span id="chapter-index">CHAPTER 01 / 05</span>
+            <span class="kicker-dot" aria-hidden="true">·</span>
+            <span id="chapter-intent">INTENT</span>
+          </div>
+          <h1 class="chapter-title">
+            <span id="chapter-title-en" class="title-en">The Lantern Gate</span>
+            <span id="chapter-title-cn" class="title-cn">灯笼之门</span>
+          </h1>
+          <p id="chapter-location" class="chapter-location">Lantern Valley <span>·</span> 小铃谷</p>
+          <p id="chapter-prompt" class="chapter-prompt">Click the brass bell hanging in the gate.</p>
+          <div class="chapter-pips" id="chapter-pips" aria-hidden="true"></div>
+        </section>
+
+        <section class="story-card" aria-live="polite">
+          <div class="story-stamp-mini" id="story-stamp-mini" hidden>
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="15.3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.7 3.2"/><path d="m14 20.2 4.2 4.1 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>STAMP KEPT</span>
+          </div>
+          <div class="story-label">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 9.5c0 3.9-2.9 6.2-6.4 6.2-1 0-2-.2-2.8-.7L3.2 16l1.1-3.2a5.7 5.7 0 0 1-1.3-3.6C3 5.3 6 3.2 9.6 3.2c3.5 0 6.2 2.4 6.2 6.3Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M7.4 10.4c1.5-.2 2.7-.2 4.3.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <span>PIP'S JOURNEY</span>
+          </div>
+          <p id="story-copy" class="story-copy">The lighthouse is dark. Pip has until dusk to carry a signal across the island.</p>
+          <button id="read-page" class="read-link" type="button" aria-haspopup="dialog" aria-controls="page-modal">
+            <span>阅读本页</span>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 4.1c2-.4 4 0 6 1.1v10c-2-1.1-4-1.5-6-1.1v-10ZM15 4.1c-2-.4-4 0-6 1.1v10c2-1.1 4-1.5 6-1.1v-10Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 5.2v10" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+        </section>
+      </main>
+
+      <div id="drag-hint" class="drag-hint" aria-hidden="true">
+        <span class="drag-hint-icon">
+          <svg viewBox="0 0 30 24" fill="none"><path d="M8 4.5h11.5a4.5 4.5 0 0 1 0 9H12m4-5-4 5 4 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 9h6M2 14h5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".65"/></svg>
+        </span>
+        <span>DRAG THE PAPER TO TURN</span>
+      </div>
+
+      <section class="page-dock" aria-label="翻页控制">
+        <div class="dock-top">
+          <span class="dock-label">PAPER TURNS <i>·</i> TABLE ROTATES</span>
+          <span id="page-count" class="page-count">01 <i>/</i> 05</span>
+        </div>
+        <div class="dock-controls">
+          <button id="page-prev" class="page-arrow" type="button" aria-label="上一章" aria-keyshortcuts="ArrowLeft">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 6.5 9 12l5.5 5.5M9 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="page-slider-wrap">
+            <div class="slider-ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <input id="page-slider" class="page-slider" type="range" min="0" max="1000" value="500" step="1" aria-label="翻页进度，中点为当前跨页" aria-valuetext="当前页面，拖动可翻页" />
+          </div>
+          <button id="page-next" class="page-arrow" type="button" aria-label="下一章" aria-keyshortcuts="ArrowRight">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9.5 6.5 15 12l-5.5 5.5M15 12H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="speech-layer" class="speech-layer" aria-hidden="true"></div>
+
+      <div id="loader" class="loader" role="status" aria-label="正在展开地图集">
+        <div class="loader-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="loader-title">Unfolding the atlas</p>
+        <p class="loader-sub">正在铺开纸页与远山…</p>
+        <div class="loader-line"><i></i></div>
+      </div>
+
+      <div id="map-overlay" class="overlay map-overlay" hidden>
+        <section class="map-panel" role="dialog" aria-modal="true" aria-labelledby="map-title" tabindex="-1">
+          <button class="overlay-close" type="button" data-close="map" aria-label="关闭地图">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <header class="map-heading">
+            <p class="small-caps">FOLD-OUT MAP <i>·</i> THE FOLDED ATLAS</p>
+            <h2 id="map-title">The paper island <span>纸页群岛</span></h2>
+          </header>
+          <div class="map-frame">
+            <div id="map-art" class="map-art"></div>
+            <div class="map-compass" aria-hidden="true">
+              <span>N</span>
+              <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="21" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 3"/><path d="m30 8 4.4 18.1L30 30l-4.4-3.9L30 8Z" fill="currentColor"/><path d="m30 52-4.4-18.1L30 30l4.4 3.9L30 52Z" fill="currentColor" opacity=".38"/><circle cx="30" cy="30" r="2" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <footer class="map-footer">
+            <span id="map-progress">0 OF 5 STAMPS <i>·</i> CHOOSE A LANDMARK</span>
+            <span class="map-legend"><i class="legend-route"></i> Pip's route <i class="legend-stamp"></i> Collected</span>
+          </footer>
+        </section>
+      </div>
+
+      <div id="page-modal" class="overlay page-modal-overlay" hidden>
+        <article class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+          <button class="overlay-close modal-close" type="button" data-close="modal" aria-label="关闭阅读弹窗">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="modal-content" id="modal-content"></div>
+        </article>
+      </div>
+
+      <div class="sr-only" id="live-region" aria-live="polite"></div>
+      <noscript>
+        <div class="noscript-panel">这本纸艺故事书需要 JavaScript 才能翻开。请启用 JavaScript 后刷新页面。</div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
